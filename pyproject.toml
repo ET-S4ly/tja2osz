@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tja2osz"
+dynamic = ["version"]
+description = "Batch-convert TJA chart ZIPs to osu!taiko OSZ beatmap sets"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Cosmoclasm"}]
+
+[project.optional-dependencies]
+full = ["pykakasi==2.3.0", "Pillow>=9.1"]
+
+[project.scripts]
+tja2osz = "tja2osz.cli:console_main"
+
+[tool.setuptools]
+packages = ["tja2osz"]
+
+[tool.setuptools.dynamic]
+version = {attr = "tja2osz._version.__version__"}
